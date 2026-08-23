@@ -5,7 +5,6 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "checkJs": false,
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
