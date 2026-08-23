@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+
+/* Self-hosted brand fonts (no external requests, no FOUT from a third party).
+   Fraunces: variable weight axis + italic — design doc §3 asks for 300–600 + italic.
+   Manrope:  variable weight axis 200–800 — doc uses 400–700. */
+@import '@fontsource-variable/fraunces/wght.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/manrope';
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* Headings default to the display face; size comes from the role tokens
+     (text-hero / text-h1 / text-h2 / text-h3) applied in markup. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  ::selection {
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+  }
+
+  /* Design doc §9 — respect prefers-reduced-motion: keep functional
+     transitions (navbar state, focus states), drop the decorative ones. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

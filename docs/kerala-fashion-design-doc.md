@@ -1,0 +1,195 @@
+# Kerala Fashion — Design Doc
+
+## 1. Design Direction
+
+The brief is Prada's restraint — full-bleed imagery, generous whitespace, a navigation that gets out of the way — applied to a palette that's warm rather than stark. Where Prada's discipline comes from black-and-white minimalism, Kerala Fashion's comes from **kasavu**: the gold zari border woven into traditional Kerala drapery, used sparingly, only along edges, only where it's meant to catch the eye.
+
+That's the governing rule for every decision below: **ivory and charcoal carry the page; gold only ever marks a boundary or a moment** — a hover, a border, a call to action. It never fills a page and it never competes with a product photo.
+
+---
+
+## 2. Color System
+
+| Color | Hex | Role | Usage share |
+|---|---|---|---|
+| Background | `#F8F5F0` | Every page/section background | 50% |
+| Ink | `#2B2B2B` | Headings, body text, nav links, footer/dark section bg | 20% |
+| Gold | `#B8986A` | Borders under headings, hover underlines, primary buttons, eyebrow labels | 10% |
+| Sand | `#D8C6AF` | Card backgrounds, dividers, image placeholders, subtle borders | 10% |
+| Muted | `#6B6B6B` | Secondary text — descriptions, captions | 5% |
+| Ivory | `#EFE7DC` | Alternate section backgrounds (FAQ, testimonials) | 3% |
+| Gold Light | `#D4B896` | Hover state on gold elements only — never standalone | 1% |
+| Cream-on-dark | `#F8F5F0` | Text on dark `#2B2B2B` sections (footer, announcement bar) | 1% |
+
+### CSS variables
+```css
+--kf-bg: #F8F5F0;
+--kf-ink: #2B2B2B;
+--kf-gold: #B8986A;
+--kf-sand: #D8C6AF;
+--kf-muted: #6B6B6B;
+--kf-ivory: #EFE7DC;
+--kf-gold-light: #D4B896;
+--kf-cream-on-dark: #F8F5F0;
+```
+
+### Hard rule
+Gold never appears as a fill larger than a button or a thin line. If gold is covering more than a hover state, a border, or a CTA, it's being overused.
+
+---
+
+## 3. Typography
+
+**Display — Fraunces** (weights 300–600, italic available)
+A soft, warm serif with real craft in its curves — used with restraint for headings, the hero line, and section titles. It carries the "heritage" half of the brand without tipping into anything ornate or bridal.
+
+**Body / UI — Manrope** (weights 400–700)
+A clean, modern grotesque for everything functional: body copy, navigation, buttons, product info, forms. Quiet enough to let Fraunces and the product photography lead.
+
+Two families only. No third "accent" font — labels and eyebrows are just Manrope, uppercase, tracked out, in gold or ink.
+
+### Type scale
+
+| Role | Font | Size (desktop) | Weight | Notes |
+|---|---|---|---|---|
+| Hero Display | Fraunces | clamp(2.75rem, 5vw, 5.5rem) | 400 | line-height 1.05, tight tracking |
+| H1 / Section Title | Fraunces | clamp(2rem, 4vw, 3.25rem) | 400 | line-height 1.1 |
+| H2 | Fraunces | 1.75–2.25rem | 500 | line-height 1.15 |
+| H3 / Card Title | Fraunces | 1.25–1.5rem | 500 | line-height 1.25 |
+| Body Large | Manrope | 1.125–1.25rem | 400 | line-height 1.6, for intro/brand copy |
+| Body | Manrope | 1rem | 400 | line-height 1.6 |
+| Caption / Secondary | Manrope | 0.875rem | 400 | color `--kf-muted` |
+| Eyebrow / Label | Manrope | 0.75–0.8125rem | 600 | uppercase, letter-spacing 0.12em, color `--kf-gold` on light bg only (see §10) |
+| Button Label | Manrope | 0.875rem | 600 | uppercase, letter-spacing 0.08em |
+
+---
+
+## 4. Signature Element — The Kasavu Line
+
+Every design needs one recurring detail that's unmistakably *this* brand's. Here, it's a **paired gold rule** — a thicker line with a shorter, thinner line beneath it — a direct, literal nod to the layered gold border of a kasavu drape.
+
+```
+━━━━━━━━━━━━━━━━━━━━━━━━━━  (1.5px, #B8986A, full measure)
+   ━━━━━━━━━━━━━━━━━         (1px, #B8986A, ~55% width, offset left, 4px below)
+```
+
+**Where it appears:**
+- Beneath every H1/section title, under the eyebrow label
+- Framing the corners of the Featured Collection banner (top-left and bottom-right only — not a full box)
+- As the divider directly above the footer
+
+**Where it doesn't:** product cards, buttons, nav, forms. One signature motif, used in exactly the same handful of places every time — not scattered as generic decoration.
+
+---
+
+## 5. Layout & Spacing
+
+- **Spacing scale (8px base):** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 160
+- **Section vertical rhythm:** 64–80px padding on mobile, 120–160px on desktop — this is where the "Prada air" comes from; don't compress it to fit more in the fold
+- **Container widths:**
+  - Full-bleed (hero, banners): 100vw
+  - Grid content (product grids, category tiles): max-width 1440px
+  - Narrow reading content (About Us story, brand statement strip): max-width 680px, centered
+- **Grid:** 12 columns desktop, 24px gutter · 4 columns mobile, 16px gutter
+- **Corner radius:** near-zero (0–2px) across buttons, cards, and images. Sharp edges read editorial and premium; rounded corners read app-like and undercut the tone.
+
+---
+
+## 6. Components
+
+### Navbar
+- **Transparent state** (top of page, over hero): no background, logo/text in `--kf-cream-on-dark`
+- **Solid state** (on scroll past ~80px, or on hover/mega-menu open): background `--kf-bg`, text `--kf-ink`, hairline bottom border in `--kf-sand`
+- Nav link hover: gold underline animates in from left, 1px, 250ms ease
+- Transition between states: 300–350ms ease on background-color and color together, not a hard cut
+
+### Buttons
+| Variant | Background | Text | Border | Hover |
+|---|---|---|---|---|
+| Primary | `--kf-gold` | `--kf-ink` (see §10 — not cream) | none | bg → `--kf-gold-light` |
+| Secondary | transparent | `--kf-ink` | 1px `--kf-ink` | bg → `--kf-ink`, text → `--kf-cream-on-dark` |
+| On dark section | transparent | `--kf-cream-on-dark` | 1px `--kf-cream-on-dark` | bg → `--kf-gold`, text → `--kf-ink` |
+| Text link | `--kf-ink` | — | — | gold underline slide-in |
+
+Padding: 14px 32px. Radius: 0–2px. Transition: 220ms ease.
+
+### Product Cards
+- Image container: `--kf-sand` background (shows as a soft frame while loading, and as letterboxing if a photo isn't a clean 4:5)
+- Image aspect ratio: 4:5, consistent across the entire grid
+- Hover: image scales to 1.04, 400ms ease — no border appears, no card lift/shadow (keep it to the image only)
+- Below image: product name (Manrope 500, 15px, `--kf-ink`), price (Manrope 600, 14px) — struck-through original price in `--kf-muted` next to discounted price in `--kf-ink` if on sale (not gold — see §10)
+
+### Tags & Badges
+- Discount badge ("20% OFF"): small rectangular tag, 0 radius, `--kf-gold` fill, `--kf-ink` text (not cream — contrast)
+- New Arrival tag: `--kf-ink` fill, `--kf-cream-on-dark` text
+
+### Forms & Inputs
+- Underline-style, not boxed: transparent background, 1px bottom border in `--kf-sand`
+- Focus state: bottom border shifts to `--kf-gold`, 200ms ease
+- Label: eyebrow style, positioned above the field
+
+### Announcement Bar
+- Thin strip above the navbar: `--kf-ink` background, `--kf-cream-on-dark` text, centered, one line (e.g. shipping or a seasonal note)
+- Optional: gold dot or hairline separators between multiple rotating messages
+
+### Footer
+- Background `--kf-ink`, text `--kf-cream-on-dark`
+- Link hover → `--kf-gold`
+- Kasavu Line divider directly above it, in gold, full width
+
+---
+
+## 7. Imagery & Photography Direction
+
+- Warm, soft-contrast color grading across all photography — avoid cool/blue-toned shoots, they'll fight the ivory-gold palette
+- Product grid: consistent 4:5 portrait crop, clean/plain backdrop, same lighting setup across the catalog so the grid feels curated, not assembled from mismatched shoots
+- Hero & Lookbook: motion and candid styling over static studio poses — fabric movement is the whole point of showing a kurti in a video rather than a photo
+- Placeholder/loading state: `--kf-sand` block, no gray skeleton screens — keep even the loading state on-palette
+
+---
+
+## 8. Iconography
+
+- Line icons only, 1.5px stroke, no fills
+- Color `--kf-ink` on light backgrounds, `--kf-cream-on-dark` on dark sections
+- Active/selected states (wishlist filled, cart with items) shift to `--kf-gold`
+- Keep icon set minimal: search, bag, wishlist heart, user, menu/close — no decorative icons elsewhere
+
+---
+
+## 9. Motion & Interaction
+
+- Navbar transparent↔solid: 300–350ms ease
+- Hover states (buttons, links, product images): 200–250ms ease, no bounce/elastic easing — motion should feel composed, not playful
+- Scroll reveals: sections fade + translateY(16px→0) on entering viewport; grid items stagger 80–100ms apart, capped at ~6 items so it doesn't drag
+- Respect `prefers-reduced-motion`: disable scroll-reveal and hover-scale animations, keep only functional transitions (navbar state, focus states)
+
+---
+
+## 10. Accessibility & Contrast Notes
+
+Ran the actual contrast numbers on this palette, since it matters for real usage, not just how it looks in a mockup:
+
+- **`#2B2B2B` ink on `#F8F5F0` background: ~13:1** — excellent, exceeds WCAG AAA. This is the workhorse pairing and it's very safe.
+- **`#B8986A` gold against `#F8F5F0` background: ~2.5:1** — this fails WCAG AA even at the large-text threshold (needs 3:1 minimum, 4.5:1 for normal text). This applies in *either* direction — gold text on cream, or cream text on a gold fill, both land at the same ~2.5:1.
+
+**What this means practically:**
+- Gold-filled buttons should use **`--kf-ink` text, not cream** — ink-on-gold lands around 5.2:1, which passes AA comfortably. I've reflected this in the button spec above rather than the cream-text version implied by the original notes.
+- Gold as **standalone body/label text directly on the cream background** (e.g. an eyebrow label) is technically under the accessible threshold. Two ways to handle it, your call: (a) keep gold labels but treat them as decorative/branding rather than essential-to-read text — always paired with a dark heading right below so the information isn't lost if the gold is hard to read, or (b) use gold only for non-text elements (lines, borders, button fills with dark text) and set eyebrow labels in `--kf-muted` or `--kf-ink` instead. I'd lean toward (a) since it preserves the palette exactly as specified — the eyebrow label is always a secondary cue sitting right above a fully legible heading, never the only place the information lives.
+- Gold text **on the dark `#2B2B2B` sections works fine** (~5.2:1, passes AA) — so gold links/accents in the footer are safe as-is.
+
+---
+
+## Quick Reference — Do / Don't
+
+**Do**
+- Let `--kf-bg` carry the page; treat every other color as a guest
+- Use the Kasavu Line only in its defined spots — headings, banner corners, footer divider
+- Keep corners sharp (0–2px) everywhere
+- Use `--kf-ink` text on gold fills, always
+
+**Don't**
+- Fill a section or a large block with gold
+- Use gold as the only color carrying critical text (prices, labels people must read)
+- Add a second signature motif — one is the point
+- Round corners to "soften" the design — that's not the direction

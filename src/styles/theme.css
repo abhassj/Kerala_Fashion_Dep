@@ -1,0 +1,157 @@
+/* =============================================================================
+   Kerala Fashion — Design Tokens
+   Source of truth: docs/kerala-fashion-design-doc.md
+   Every value below is transcribed from that doc. Change the doc first, then
+   change this file — not the other way round.
+
+   Tailwind v4 reads the @theme block and generates both CSS variables and
+   utility classes from it (e.g. --color-gold -> bg-gold / text-gold / border-gold).
+   ============================================================================= */
+
+@theme {
+  /* ---------------------------------------------------------------------------
+     COLOR — design doc §2
+     Usage share is a guardrail, not a suggestion: bg/ink carry 70% of the page.
+     HARD RULE: gold never appears as a fill larger than a button or a thin line.
+     ------------------------------------------------------------------------- */
+  --color-bg: #f8f5f0; /* page/section background        ~50% */
+  --color-ink: #2b2b2b; /* headings, body, dark sections  ~20% */
+  --color-gold: #b8986a; /* borders, hovers, CTAs, eyebrows ~10% */
+  --color-sand: #d8c6af; /* card bg, dividers, placeholders ~10% */
+  --color-muted: #6b6b6b; /* secondary text, captions        ~5% */
+  --color-ivory: #efe7dc; /* alternate section backgrounds   ~3% */
+  --color-gold-light: #d4b896; /* hover state on gold only  ~1% */
+  --color-cream-on-dark: #f8f5f0; /* text on ink sections  ~1% */
+
+  /* Tailwind's default palette is left intact but should not be used in app
+     code — the eight tokens above are the entire brand palette. */
+
+  /* ---------------------------------------------------------------------------
+     TYPOGRAPHY — design doc §3
+     Two families only. No third "accent" font: eyebrows/labels are Manrope,
+     uppercase and tracked out.
+     ------------------------------------------------------------------------- */
+  --font-display: 'Fraunces Variable', Fraunces, 'Iowan Old Style', Georgia, serif;
+  --font-body:
+    'Manrope Variable', Manrope, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+
+  /* Aliases so the stock `font-sans` / `font-serif` utilities stay on-brand
+     if they ever slip into markup. */
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+
+  /* Type scale — role-named, so markup reads `text-h2` not `text-4xl`.
+     Each token carries its line-height / weight / tracking from the doc's table. */
+
+  /* Hero Display — Fraunces 400 */
+  --text-hero: clamp(2.75rem, 5vw, 5.5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 400;
+
+  /* H1 / Section Title — Fraunces 400 */
+  --text-h1: clamp(2rem, 4vw, 3.25rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 400;
+
+  /* H2 — Fraunces 500 (doc range 1.75–2.25rem) */
+  --text-h2: clamp(1.75rem, 2.5vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h2--font-weight: 500;
+
+  /* H3 / Card Title — Fraunces 500 (doc range 1.25–1.5rem) */
+  --text-h3: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 500;
+
+  /* Body Large — Manrope 400 (doc range 1.125–1.25rem) */
+  --text-body-lg: clamp(1.125rem, 1.2vw, 1.25rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  /* Body — Manrope 400 */
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+
+  /* Caption / Secondary — Manrope 400, pair with text-muted */
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+
+  /* Eyebrow / Label — Manrope 600, uppercase (doc range 0.75–0.8125rem).
+     See design doc §10: gold-on-cream is ~2.5:1, so an eyebrow is always a
+     secondary cue sitting above a fully legible heading — never the only place
+     the information lives. */
+  --text-eyebrow: clamp(0.75rem, 0.9vw, 0.8125rem);
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.12em;
+  --text-eyebrow--font-weight: 600;
+
+  /* Button Label — Manrope 600, uppercase */
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.08em;
+  --text-button--font-weight: 600;
+
+  /* ---------------------------------------------------------------------------
+     SPACING — design doc §5
+     8px-based scale: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 160
+     Tailwind's 0.25rem base reproduces that ladder exactly at steps
+     1 · 2 · 3 · 4 · 6 · 8 · 12 · 16 · 24 · 32 · 40 — stick to those steps.
+     ------------------------------------------------------------------------- */
+  --spacing: 0.25rem;
+
+  /* Section vertical rhythm — this is where the "Prada air" comes from.
+     Doc: 64–80px mobile, 120–160px desktop. Don't compress to fit the fold. */
+  --spacing-section-sm: 4rem; /* 64px  — mobile, tighter sections */
+  --spacing-section: 5rem; /* 80px  — mobile, default */
+  --spacing-section-lg: 7.5rem; /* 120px — desktop, default */
+  --spacing-section-xl: 10rem; /* 160px — desktop, feature sections */
+
+  /* Grid gutters — 24px desktop, 16px mobile */
+  --spacing-gutter: 1rem; /* 16px */
+  --spacing-gutter-lg: 1.5rem; /* 24px */
+
+  /* ---------------------------------------------------------------------------
+     CONTAINER WIDTHS — design doc §5
+     Full-bleed is `w-screen` / no max-width; the two below are the real limits.
+     ------------------------------------------------------------------------- */
+  --container-grid: 90rem; /* 1440px — product grids, category tiles */
+  --container-narrow: 42.5rem; /* 680px  — About story, brand statement strip */
+
+  /* ---------------------------------------------------------------------------
+     BORDER RADIUS — design doc §5
+     Near-zero (0–2px) everywhere. Sharp edges read editorial and premium;
+     rounded corners read app-like. The whole scale is pinned to <= 2px so a
+     stray `rounded-lg` can't soften the design by accident.
+     ------------------------------------------------------------------------- */
+  --radius-none: 0px;
+  --radius-xs: 0px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  --radius-4xl: 2px;
+}
+
+/* -----------------------------------------------------------------------------
+   Doc-named aliases.
+   The design doc specifies the palette as --kf-* variables. Tailwind emits
+   --color-* names, so these keep the doc's exact variable names available for
+   hand-written CSS, inline styles, and anything referencing the doc verbatim.
+   -------------------------------------------------------------------------- */
+:root {
+  --kf-bg: var(--color-bg);
+  --kf-ink: var(--color-ink);
+  --kf-gold: var(--color-gold);
+  --kf-sand: var(--color-sand);
+  --kf-muted: var(--color-muted);
+  --kf-ivory: var(--color-ivory);
+  --kf-gold-light: var(--color-gold-light);
+  --kf-cream-on-dark: var(--color-cream-on-dark);
+}

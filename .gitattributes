@@ -1,0 +1,10 @@
+# Keep line endings LF in the working copy on every platform, so Prettier's
+# `endOfLine: "lf"` check passes for Windows contributors too.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.woff2 binary
+*.mp4 binary
