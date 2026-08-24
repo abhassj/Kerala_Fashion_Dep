@@ -33,14 +33,31 @@ export default function RootLayout() {
       <Navbar overHero={overHero} />
 
       {/*
-        A page with a hero runs its own imagery up under the transparent navbar,
-        so only the pages without one need padding to clear the fixed bar.
+        `relative z-10` plus an opaque background is what lets both pinned
+        treatments work: the main column is the layer that covers the pinned
+        hero above it and the revealed footer below it. Only pages without a
+        hero need padding to clear the fixed navbar.
       */}
-      <main id="main" className={`flex-1 ${overHero ? '' : 'pt-16 lg:pt-20'}`}>
+      <main id="main" className={`bg-bg relative z-10 flex-1 ${overHero ? '' : 'pt-16 lg:pt-20'}`}>
         <Outlet />
       </main>
 
-      <Footer />
+      {/*
+        Footer reveal (§9.2). The footer pins to the bottom of the viewport and
+        sits *behind* the main column, so the page appears to slide off it as
+        you reach the end rather than the footer scrolling up into view.
+
+        Pure CSS, and deliberately so: the alternative — measuring the footer's
+        height in JS and reserving that much margin — reintroduces layout that
+        depends on a script having run, which is exactly how you get CLS on a
+        slow connection.
+
+        `motion-safe:` gates it: under prefers-reduced-motion the footer is a
+        plain block at the end of the document.
+      */}
+      <div className="z-0 motion-safe:sticky motion-safe:bottom-0">
+        <Footer />
+      </div>
     </div>
   )
 }

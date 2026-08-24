@@ -102,7 +102,7 @@ Section order (unchanged):
 8. **Kerala craft / brand story teaser** — short paragraph + photo, links to About Us
 9. **Footer** — nav links, social icons, Privacy/Terms, contact basics
 
-**Navbar behavior (site-wide, most visible on Home):** unchanged from Rev. 1.
+**Navbar behavior (site-wide, most visible on Home):** transparent over the hero, solid elsewhere, as in Rev. 1 — but the *trigger* changed in Design Doc Rev. 2.2. It is no longer a fixed ~50–100px scroll threshold; the bar stays transparent for exactly as long as the hero is behind it, measured against a sentinel at the top of the page content. This was required to pin the hero (Design Doc §9.2) without dropping a solid bar onto visible hero imagery.
 
 ### 7.2 Collections Page
 - All 4 main categories, with subcategory filtering (Kurtis / 2 Pc Set / 3 Pc Set / Others) under Premium & Daily wears

@@ -20,7 +20,13 @@ export default function BrandStatement() {
       className="px-gutter lg:px-gutter-lg py-section lg:py-section-xl"
     >
       <Reveal className="max-w-narrow mx-auto text-center">
-        <p className="text-body-lg text-ink tracking-[0.01em] text-balance">
+        {/*
+          No `text-wrap: balance` here. It re-runs line breaking after first
+          layout, which nudged the paragraph height and was the entire source of
+          Home's remaining CLS (0.0009). At a 680px measure the copy breaks
+          cleanly on its own, so balancing bought nothing.
+        */}
+        <p className="text-body-lg text-ink tracking-[0.01em]">
           Kerala Fashion brings together the country&apos;s finest kurti makers under one roof — so
           the only thing you have to choose is what to wear.
         </p>

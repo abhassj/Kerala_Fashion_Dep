@@ -7,7 +7,9 @@
 - *§6.2 — new: Product Carousel (chevron controls, hidden scrollbar, no auto-advance).*
 - *§6.3 — new: Collections Controls (breadcrumb, category row, subcategory chips, Filter & Sort drawer, 3-up grid).*
 - *§9.1 — new: scroll-reveal implementation rules, including visible-by-default degradation.*
-- *§9.2 — new: where sticky is and is not used, and why the hero is excluded.*
+- *§9.2 — new: where sticky is and is not used.*
+
+*Rev. 2.2 — the hero pin, reinstated. It was dropped in 2.1 because it fought the navbar; the real fault was the navbar's fixed 80px trigger, not the pin. §6 now defines the trigger as hero-relative, which lets both work as intended. The footer reveal is added alongside it. §9.2's table and constraints updated.*
 
 ## 1. Design Direction
 
@@ -118,7 +120,8 @@ Every product now belongs to a partner brand, and that needs a consistent, low-k
 
 ### Navbar
 - **Transparent state** (top of page, over hero): no background, logo/text in `--kf-cream-on-dark`
-- **Solid state** (on scroll past ~80px, or on hover/mega-menu open): background `--kf-bg`, text `--kf-ink`, hairline bottom border in `--kf-sand`
+- **Solid state** (once the hero is no longer behind the bar, or on hover/focus within the bar): background `--kf-bg`, text `--kf-ink`, hairline bottom border in `--kf-sand`
+- **Trigger (revised Rev. 2.2):** the switch watches a sentinel at the top of the page content and flips when that sentinel reaches the underside of the bar — it does **not** use a fixed pixel threshold. The old "~80px" rule was a proxy for *am I over imagery or over content?*, and that proxy only holds while the hero scrolls away at the same rate as everything else. With the hero pinned (§9.2) it stays on screen for a full viewport, so a pixel threshold drops a solid cream bar onto still-visible hero imagery. On pages with no hero the bar is solid from the start, unchanged.
 - Nav link hover: gold underline animates in from left, 1px, 250ms ease
 - Transition between states: 300–350ms ease on background-color and color together, not a hard cut
 
@@ -214,16 +217,19 @@ Sticky is used **sparingly and deliberately**. A site where every section pins r
 
 | Location | Treatment | Why |
 |---|---|---|
+| **Home — hero** | Hero pins; the page scrolls up over it | The signature moment. Requires the §6 navbar trigger to be hero-relative rather than a pixel count — the two only coexist that way |
+| **Site-wide — footer** | Footer pins to the viewport bottom *behind* the main column, revealed as the page slides off it | Gives the end of every page a deliberate close instead of just running out of content |
 | About Us intro | Image column pins, story scrolls beside it | The image is the subject the copy describes; holding it reads as intent |
 | Home — craft teaser | Same: image holds, copy moves | Mirrors About Us, reinforcing the pattern rather than inventing a second one |
 | Collections — subcategory chips + Filter & Sort bar | Bar pins below the navbar | Functional, not atmospheric: keep narrowing a long grid without scrolling back up. `top` matches navbar height per breakpoint |
 
+**How the two full-page pins are built.** Both rely on the same thing: the main column is `position: relative; z-index: 10` with an opaque `--kf-bg` background, so *content* is what covers the hero above it and the footer below it. No z-index juggling between individual sections, and nothing to re-sync when sections are added. The footer reveal is pure CSS — measuring the footer in JS to reserve margin would make layout depend on a script having run, which is how you get CLS on a slow connection.
+
 **Where it is deliberately NOT used:**
-- **The hero.** Pinning it holds full-bleed imagery on screen for roughly a viewport of scrolling while the navbar has already switched to its solid cream state at the 80px threshold — an opaque bar sitting on top of fully visible hero imagery, which is precisely the state the two-state navbar exists to avoid. Reconciling them would mean moving the navbar threshold to ~90vh, contradicting §6 and PRD §7.1. The navbar spec wins.
-- **Product grids, category tiles, the lookbook, the footer.** Nothing there benefits; pinning them would just be motion for its own sake.
+- **Product grids, category tiles, the lookbook.** Nothing there benefits; pinning them would be motion for its own sake, and pinning inside a scrolling grid fights the scan pattern.
 
 **Constraints:**
-- Pinned treatments are `lg` and up only. On a short viewport a pinned column has nothing to scroll against and reads as a stuck image. The Collections bar is the exception — it stays at every width because it is functional.
+- Column pins (About Us, craft teaser) and the hero pin are `lg` and up only. On a phone the viewport is short, browser chrome resizes it mid-scroll, and a pinned full-height element mostly reads as a page that won't scroll. Two exceptions, both because they are functional rather than atmospheric: the Collections bar and the footer reveal stay at every width.
 - All pin behaviour is off under `prefers-reduced-motion`; sections render in their final state.
 - Reserve space for anything that moves. CLS budget: **0 on Home, ≤0.01 on Collections.**
 

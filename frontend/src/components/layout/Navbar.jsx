@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import Icon from '@/components/ui/Icon'
 import SideMenu from '@/components/layout/SideMenu'
 import { UTILITY_LINKS } from '@/components/layout/navLinks'
-import { useScrolledPast } from '@/hooks/useScrolledPast'
+import { useHeroPassed } from '@/hooks/useHeroPassed'
 import { PATHS } from '@/routes/paths'
 import logoInk from '@/assets/logo-wordmark-ink.png'
 import logoCream from '@/assets/logo-wordmark-cream.png'
@@ -17,12 +17,15 @@ import logoCream from '@/assets/logo-wordmark-cream.png'
  * Right: Utility icons.
  */
 export default function Navbar({ overHero = false }) {
-  const scrolled = useScrolledPast(80)
+  // On a page with a hero the bar stays transparent for exactly as long as the
+  // hero is behind it — see useHeroPassed for why that replaced a fixed pixel
+  // threshold. Pages without a hero are solid from the start.
+  const heroPassed = useHeroPassed(overHero)
   const [interacting, setInteracting] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
 
-  const solid = !overHero || scrolled || interacting || menuOpen
+  const solid = !overHero || heroPassed || interacting || menuOpen
 
   // Focus events bubble in React, so one handler on the header covers every
   // control inside it. Ignore focus moving between children of the bar.
