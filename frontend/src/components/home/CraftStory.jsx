@@ -9,6 +9,11 @@ import { PATHS } from '@/routes/paths'
  *
  * Copy is written from the curator position the marketplace pivot requires
  * (PRD §7.4): we go looking for the weavers, we don't claim to be them.
+ *
+ * Motion (§9): the photograph pins while the copy scrolls past it. Only from
+ * `lg` up — on a short viewport a pinned column has nothing to scroll against
+ * and just reads as a stuck image, so below that the two columns stack and
+ * behave normally.
  */
 export default function CraftStory() {
   return (
@@ -16,8 +21,8 @@ export default function CraftStory() {
       aria-labelledby="craft-heading"
       className="px-gutter lg:px-gutter-lg py-section lg:py-section-lg"
     >
-      <div className="max-w-grid mx-auto grid items-center gap-12 lg:grid-cols-2 lg:gap-24">
-        <Reveal className="order-2 lg:order-1">
+      <div className="max-w-grid mx-auto grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-24">
+        <Reveal className="order-2 lg:order-1 lg:py-24">
           <p className="text-eyebrow text-gold uppercase">Our story</p>
           <h2 id="craft-heading" className="text-h1 font-display text-ink mt-4">
             Where it starts
@@ -35,19 +40,19 @@ export default function CraftStory() {
           </div>
         </Reveal>
 
-        <Reveal className="order-1 lg:order-2">
-          <div className="bg-sand aspect-4/5 overflow-hidden lg:aspect-square">
+        <div className="order-1 lg:sticky lg:top-28 lg:order-2">
+          <div className="bg-sand aspect-4/5 overflow-hidden">
             <img
               src={editorialImages.craftStory}
               alt="A weaver's hands guiding thread across a handloom"
               width="1000"
-              height="1100"
+              height="1250"
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

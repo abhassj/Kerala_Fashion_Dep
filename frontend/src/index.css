@@ -46,3 +46,22 @@
     }
   }
 }
+
+/* -----------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+
+/**
+ * Hide the scrollbar while keeping the element genuinely scrollable — touch,
+ * trackpad and keyboard all still work. Used on the New Arrivals carousel and
+ * the Collections subcategory chips, both of which supply their own affordance
+ * (chevrons, and the chips visibly running off the edge).
+ */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

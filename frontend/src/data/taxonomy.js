@@ -25,6 +25,22 @@ export const SUBCATEGORIES = [
 export const CATEGORIES_WITH_SUBCATEGORIES = ['premium-wears', 'daily-wears']
 
 /**
+ * Standing copy for the Collections header — one or two lines each, plain and
+ * specific, and short enough not to need a "read more" expander.
+ */
+export const CATEGORY_DESCRIPTIONS = {
+  '': 'Everything currently on the platform, from every studio we work with. Filter by category, brand, fabric or size to narrow it down.',
+  'premium-wears':
+    'Handloom cotton, chanderi and silk blends, cut for occasions that matter. The pieces our partner studios put their best finishing into.',
+  'daily-wears':
+    'Mul cotton and linen, made to be worn often and washed without ceremony. Comfortable first, and quietly well made.',
+  'luxury-wears':
+    'Limited runs in handwoven silk and real zari. Small quantities, because this is work that takes a weaver weeks rather than days.',
+  'discounts-deals':
+    'End-of-season pieces and short runs, reduced. Same makers, same finishing — just fewer of them left.',
+}
+
+/**
  * Partner brands. Brand is a cross-cutting attribute, not a category — a single
  * category grid can contain products from any number of brands (PRD §6).
  */

@@ -2,6 +2,13 @@
 
 *Rev. 2 — the visual system below is unchanged by the marketplace pivot (single-brand D2C → multi-vendor marketplace). One new component has been added: §6.1, Brand Attribution Tag, needed now that every product is credited to a partner brand. Everything else in this document carries forward as-is.*
 
+*Rev. 2.1 (Phase 1.5 polish pass) — additions and one correction, all driven by what the build actually needed:*
+- *§5 — **corrected**: full-bleed is no longer specified as `100vw`. `100vw` includes the scrollbar gutter and was the documented origin of a page-level horizontal scrollbar. Also adds the containment rule for horizontally scrolling rows.*
+- *§6.2 — new: Product Carousel (chevron controls, hidden scrollbar, no auto-advance).*
+- *§6.3 — new: Collections Controls (breadcrumb, category row, subcategory chips, Filter & Sort drawer, 3-up grid).*
+- *§9.1 — new: scroll-reveal implementation rules, including visible-by-default degradation.*
+- *§9.2 — new: where sticky is and is not used, and why the hero is excluded.*
+
 ## 1. Design Direction
 
 The brief is Prada's restraint — full-bleed imagery, generous whitespace, a navigation that gets out of the way — applied to a palette that's warm rather than stark. Where Prada's discipline comes from black-and-white minimalism, Kerala Fashion's comes from **kasavu**: the gold zari border woven into traditional Kerala drapery, used sparingly, only along edges, only where it's meant to catch the eye.
@@ -89,7 +96,8 @@ Every design needs one recurring detail that's unmistakably *this* brand's. Here
 - **Spacing scale (8px base):** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 160
 - **Section vertical rhythm:** 64–80px padding on mobile, 120–160px on desktop — this is where the "Prada air" comes from; don't compress it to fit more in the fold
 - **Container widths:**
-  - Full-bleed (hero, banners): 100vw
+  - Full-bleed (hero, banners): **full container width — not `100vw`.** `100vw` includes the scrollbar gutter, so on any desktop browser with a classic scrollbar a `100vw` element is 15–17px wider than the viewport and gives the whole page a horizontal scrollbar. Let full-bleed sections be ordinary block elements at `width: 100%`; they already span the viewport because no ancestor constrains them. Where a section genuinely must escape a constrained parent, use `margin-inline: calc(50% - 50vw)` with `width: auto`, never `width: 100vw`.
+  - **Horizontally scrolling rows** (product carousels, chip rows) must be a single element that both scrolls and lays out its children. Nesting a `width: max-content` row inside a separate scrolling wrapper leaks the row's full content width into `document.documentElement.scrollWidth`, which produces a page-level horizontal scrollbar even though the row itself is correctly clipped. Where a section contains such a row, put `overflow-x: clip` on that section — **not `overflow: hidden`**, which creates a scroll container and silently breaks `position: sticky` on every descendant. Never put `overflow-x: hidden` on `html` or `body`.
   - Grid content (product grids, category tiles): max-width 1440px
   - Narrow reading content (About Us story, brand statement strip): max-width 680px, centered
 - **Grid:** 12 columns desktop, 24px gutter · 4 columns mobile, 16px gutter
@@ -123,6 +131,24 @@ Every product now belongs to a partner brand, and that needs a consistent, low-k
 | Text link | `--kf-ink` | — | — | gold underline slide-in |
 
 Padding: 14px 32px. Radius: 0–2px. Transition: 220ms ease.
+
+### 6.2 Product Carousel *(added Phase 1.5)*
+A horizontally scrollable row of Product Cards, used for New Arrivals and intended for the PDP's related products.
+
+- **Mechanism:** native scrolling with CSS scroll-snap (`snap-x snap-mandatory`, `snap-start` on each item). No carousel library.
+- **Scrollbar:** hidden (`scrollbar-width: none` + `::-webkit-scrollbar { display: none }`) while the element stays genuinely scrollable — touch, trackpad and arrow keys all still work.
+- **Controls:** bare chevrons, left and right, 1.5px stroke per §8, `--kf-ink`, no circular chrome, no fill, no shadow. Vertically centred on the **image box**, not the whole card — the card is taller than its image because of the name/brand/price block, so centring on the card sits them visibly low.
+- **Step distance** is measured from a real card plus the real computed gap, never a hardcoded pixel value, so it stays correct at every breakpoint.
+- **End states:** the leading arrow dims (opacity ~0.2) and becomes non-interactive at scroll start, the trailing one at scroll end. A row that fits entirely on screen disables both. Never leave a control that does nothing.
+- **No auto-advance, ever.** Moving products under a reader fights the restraint the design is built on, and anything auto-moving past 5s would need a pause control to satisfy WCAG 2.2.2. The only thing on this site that moves on its own is the hero video.
+
+### 6.3 Collections Controls *(added Phase 1.5)*
+- **Breadcrumb:** `Home / Collections / [Category]`, eyebrow type in `--kf-muted` with the current item in `--kf-ink` and no link on itself. Real `<nav aria-label="Breadcrumb">` with an ordered list.
+- **Category row:** flat text navigation, active item marked by a gold rule underneath. No pills, no boxes. Gold is the marker, never the label colour (§10).
+- **Subcategory chips:** 1px `--kf-sand` border, `--kf-ink` text, transparent fill; hover moves the border to `--kf-gold`; active is a `--kf-ink` fill with `--kf-cream-on-dark` text. **Square corners (0–2px)** — chips are the single most likely place for the radius rule to erode, and rounding them makes the page read like a default template. Horizontally scrollable on narrow screens with the scrollbar hidden.
+- **Filter & Sort:** one right-aligned trigger in eyebrow type with the §8 filter icon and an active-filter count, opening a right-hand drawer. Sort lives inside the drawer with the filters, not as a separate always-visible control. Focus trapped while open, `Esc` closes, focus returns to the trigger, background scroll locked, and the panel is `visibility: hidden` when closed so its controls leave the tab order.
+- **Applied filters** appear as removable chips above the grid. Each chip's accessible name states its facet — "Remove filter: Brand — Studio Kasavu" — because "Remove filter" repeated eight times is useless to anyone listening rather than looking. A "Clear all" sits alongside.
+- **Grid:** 3 columns desktop, 2 tablet, 2 mobile. Three-up is deliberate: fewer, larger images read editorial rather than transactional.
 
 ### Product Cards
 - Image container: `--kf-sand` background (shows as a soft frame while loading, and as letterboxing if a photo isn't a clean 4:5)
@@ -174,6 +200,32 @@ Padding: 14px 32px. Radius: 0–2px. Transition: 220ms ease.
 - Hover states (buttons, links, product images): 200–250ms ease, no bounce/elastic easing — motion should feel composed, not playful
 - Scroll reveals: sections fade + translateY(16px→0) on entering viewport; grid items stagger 80–100ms apart, capped at ~6 items so it doesn't drag
 - Respect `prefers-reduced-motion`: disable scroll-reveal and hover-scale animations, keep only functional transitions (navbar state, focus states)
+
+### 9.1 Scroll reveals — implementation rules *(added Phase 1.5)*
+- `IntersectionObserver` only. Unobserve after firing; a reveal happens once.
+- **Content is visible by default and only hidden once the observer is actually attached.** An `opacity-0` initial class in the markup makes a broken observer — a bundle error, a blocked script, an old browser — indistinguishable from an empty page. The animation is an enhancement layered on top of working content, never a precondition for seeing it.
+- Elements already within the viewport at mount skip straight to visible, so the first paint isn't a flash of hidden content.
+- Animate `transform` and `opacity` only. Never animate layout properties.
+
+### 9.2 Sticky & pinned sections *(added Phase 1.5)*
+Sticky is used **sparingly and deliberately**. A site where every section pins reads as a template, which is the opposite of the restraint this design is built on. CSS `position: sticky` only — no scroll-jacking, no smooth-scroll hijacking of the page, and no animation libraries (no GSAP, Framer Motion, Lenis, AOS).
+
+**Where it is used — three places, and only these:**
+
+| Location | Treatment | Why |
+|---|---|---|
+| About Us intro | Image column pins, story scrolls beside it | The image is the subject the copy describes; holding it reads as intent |
+| Home — craft teaser | Same: image holds, copy moves | Mirrors About Us, reinforcing the pattern rather than inventing a second one |
+| Collections — subcategory chips + Filter & Sort bar | Bar pins below the navbar | Functional, not atmospheric: keep narrowing a long grid without scrolling back up. `top` matches navbar height per breakpoint |
+
+**Where it is deliberately NOT used:**
+- **The hero.** Pinning it holds full-bleed imagery on screen for roughly a viewport of scrolling while the navbar has already switched to its solid cream state at the 80px threshold — an opaque bar sitting on top of fully visible hero imagery, which is precisely the state the two-state navbar exists to avoid. Reconciling them would mean moving the navbar threshold to ~90vh, contradicting §6 and PRD §7.1. The navbar spec wins.
+- **Product grids, category tiles, the lookbook, the footer.** Nothing there benefits; pinning them would just be motion for its own sake.
+
+**Constraints:**
+- Pinned treatments are `lg` and up only. On a short viewport a pinned column has nothing to scroll against and reads as a stuck image. The Collections bar is the exception — it stays at every width because it is functional.
+- All pin behaviour is off under `prefers-reduced-motion`; sections render in their final state.
+- Reserve space for anything that moves. CLS budget: **0 on Home, ≤0.01 on Collections.**
 
 ---
 

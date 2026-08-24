@@ -7,21 +7,38 @@ const MAX_STAGGERED_ITEMS = 6
 
 /**
  * Scroll reveal — fade plus translateY(16px → 0) as the element enters the
- * viewport (design doc §9). Reveals once and then stops observing.
+ * viewport (design doc §9). Reveals once, then stops observing.
  *
- * Under `prefers-reduced-motion` the content renders in its final state with no
- * transition at all, rather than animating faster.
+ * Content is visible by default and only hidden once the effect has run and an
+ * observer is actually watching. That ordering matters: if the JS never runs —
+ * a bundle error, an old browser, a blocked script — the page degrades to plain
+ * visible content instead of a blank one. An `opacity-0` initial class in the
+ * markup would make a broken observer indistinguishable from an empty site.
+ *
+ * Under `prefers-reduced-motion` nothing is armed at all and the element renders
+ * in its final state.
  */
 export default function Reveal({ as: Tag = 'div', index = 0, className = '', children, ...rest }) {
   const reduced = usePrefersReducedMotion()
+  const [armed, setArmed] = useState(false)
   const [visible, setVisible] = useState(false)
   const ref = useRef(null)
 
   useEffect(() => {
     if (reduced) return
     const node = ref.current
-    if (!node) return
+    if (!node || typeof IntersectionObserver === 'undefined') return
 
+    // Already on screen at mount (above the fold): skip straight to visible so
+    // the first paint isn't a flash of hidden content.
+    const rect = node.getBoundingClientRect()
+    if (rect.top < window.innerHeight * 0.9) {
+      setArmed(true)
+      setVisible(true)
+      return
+    }
+
+    setArmed(true)
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -35,7 +52,7 @@ export default function Reveal({ as: Tag = 'div', index = 0, className = '', chi
     return () => observer.disconnect()
   }, [reduced])
 
-  if (reduced) {
+  if (reduced || !armed) {
     return (
       <Tag ref={ref} className={className} {...rest}>
         {children}

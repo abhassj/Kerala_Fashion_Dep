@@ -33,45 +33,55 @@ const SELECTION_CRITERIA = [
 export default function AboutUs() {
   return (
     <>
-      {/* 1 — Intro */}
+      {/*
+        1 — Intro.
+        Motion (§9): the photograph pins while the story scrolls beside it. This
+        is the most natural fit for the treatment on the whole site — the image
+        is the subject the copy is describing, so holding it in place while the
+        text moves reads as intent rather than as a trick. `lg` and up only:
+        below that a pinned column has nothing to scroll against.
+      */}
       <section
         aria-labelledby="about-heading"
         className="px-gutter lg:px-gutter-lg py-section lg:py-section-lg"
       >
-        <div className="max-w-narrow mx-auto">
-          <p className="text-eyebrow text-gold uppercase">Our story</p>
-          <h1 id="about-heading" className="text-h1 font-display text-ink mt-4">
-            Tradition, curated
-          </h1>
-          <KasavuLine className="mt-6" />
+        <div className="max-w-grid mx-auto grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-24">
+          <div className="order-2 lg:order-1 lg:py-16">
+            <p className="text-eyebrow text-gold uppercase">Our story</p>
+            <h1 id="about-heading" className="text-h1 font-display text-ink mt-4">
+              Tradition, curated
+            </h1>
+            <KasavuLine className="mt-6" />
 
-          <div className="text-body-lg text-muted mt-10 space-y-6">
-            <p>
-              Kerala Fashion began with a simple frustration: the best kurtis in the country were
-              being made by people almost no one had heard of. Small studios. Family workshops.
-              Weavers weaving the way their grandmothers did. Beautiful work, and no way to find it.
-            </p>
-            <p>
-              So we built a place for it. We seek out the makers, we look closely at what they
-              produce, and we bring the ones worth your attention here — under one roof, with their
-              names on their work.
-            </p>
+            <div className="text-body-lg text-muted max-w-narrow mt-10 space-y-6">
+              <p>
+                Kerala Fashion began with a simple frustration: the best kurtis in the country were
+                being made by people almost no one had heard of. Small studios. Family workshops.
+                Weavers weaving the way their grandmothers did. Beautiful work, and no way to find
+                it.
+              </p>
+              <p>
+                So we built a place for it. We seek out the makers, we look closely at what they
+                produce, and we bring the ones worth your attention here — under one roof, with
+                their names on their work.
+              </p>
+            </div>
+          </div>
+
+          <div className="order-1 lg:sticky lg:top-28 lg:order-2">
+            <div className="bg-sand aspect-4/5 overflow-hidden">
+              <img
+                src={editorialImages.craftStory}
+                alt="A weaver at a traditional handloom, thread running across the frame"
+                width="1000"
+                height="1250"
+                className="h-full w-full object-cover"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Full-bleed photograph carrying the craft narrative */}
-      <Reveal>
-        <div className="bg-sand aspect-[16/9] w-full overflow-hidden lg:aspect-[21/9]">
-          <img
-            src={editorialImages.aboutHero}
-            alt="A weaver at a traditional handloom, thread running across the frame"
-            className="h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      </Reveal>
 
       {/* 2 — What we look for */}
       <section

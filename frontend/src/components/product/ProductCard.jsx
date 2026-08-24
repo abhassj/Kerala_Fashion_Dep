@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import BrandAttribution from '@/components/product/BrandAttribution'
 import { buildPath } from '@/routes/paths'
 import { discountPercent, formatPrice } from '@/lib/format'
+import { PRODUCT_SIZES, productSrcSet } from '@/lib/images'
 
 /**
  * The one product card, shared by the Home carousel and the Collections grid,
@@ -29,10 +30,15 @@ export default function ProductCard({ product, attribution = 'full', index = 0 }
         <div className="bg-sand relative aspect-4/5 overflow-hidden">
           <img
             src={product.image}
+            srcSet={productSrcSet(product.image)}
+            sizes={PRODUCT_SIZES}
             alt={product.imageAlt}
             width="800"
             height="1000"
             loading={index < 4 ? 'eager' : 'lazy'}
+            // The first card is the LCP element on Collections; telling the
+            // browser so lets it start that fetch ahead of the rest of the row.
+            fetchPriority={index === 0 ? 'high' : undefined}
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-[400ms] ease-out motion-safe:group-hover:scale-[1.04]"
           />
