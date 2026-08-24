@@ -1,5 +1,7 @@
 # Kerala Fashion — Design Doc
 
+*Rev. 2 — the visual system below is unchanged by the marketplace pivot (single-brand D2C → multi-vendor marketplace). One new component has been added: §6.1, Brand Attribution Tag, needed now that every product is credited to a partner brand. Everything else in this document carries forward as-is.*
+
 ## 1. Design Direction
 
 The brief is Prada's restraint — full-bleed imagery, generous whitespace, a navigation that gets out of the way — applied to a palette that's warm rather than stark. Where Prada's discipline comes from black-and-white minimalism, Kerala Fashion's comes from **kasavu**: the gold zari border woven into traditional Kerala drapery, used sparingly, only along edges, only where it's meant to catch the eye.
@@ -97,6 +99,15 @@ Every design needs one recurring detail that's unmistakably *this* brand's. Here
 
 ## 6. Components
 
+### 6.1 Brand Attribution Tag *(new — added for the marketplace pivot)*
+Every product now belongs to a partner brand, and that needs a consistent, low-key visual treatment so the multi-vendor model reads as intentional curation, not a bolted-on marketplace feature.
+
+- **Label:** `Sold by [Brand Name]` on product cards where space allows; shortens to `by [Brand Name]` in tighter card layouts (e.g. carousel cards)
+- **Placement:** directly below the product name, above the price — same position on every card type (Home carousel, Lookbook, Collections grid) and on the future Product Detail Page
+- **Typography:** Manrope 400, 12–13px, color `--kf-muted` — deliberately quieter than the product name (Manrope 500, 15px, `--kf-ink`) so attribution reads as metadata, not as competing content
+- **No gold, no badge treatment.** This is not a promotional element — it should feel like a byline, not a tag. Keeping it in `--kf-muted` also sidesteps the gold-on-cream contrast issue entirely (see §10)
+- With a single brand currently in the system, the tag still renders on every card. It establishes the pattern now rather than being retrofitted when a second brand is onboarded
+
 ### Navbar
 - **Transparent state** (top of page, over hero): no background, logo/text in `--kf-cream-on-dark`
 - **Solid state** (on scroll past ~80px, or on hover/mega-menu open): background `--kf-bg`, text `--kf-ink`, hairline bottom border in `--kf-sand`
@@ -117,7 +128,7 @@ Padding: 14px 32px. Radius: 0–2px. Transition: 220ms ease.
 - Image container: `--kf-sand` background (shows as a soft frame while loading, and as letterboxing if a photo isn't a clean 4:5)
 - Image aspect ratio: 4:5, consistent across the entire grid
 - Hover: image scales to 1.04, 400ms ease — no border appears, no card lift/shadow (keep it to the image only)
-- Below image: product name (Manrope 500, 15px, `--kf-ink`), price (Manrope 600, 14px) — struck-through original price in `--kf-muted` next to discounted price in `--kf-ink` if on sale (not gold — see §10)
+- Below image: product name (Manrope 500, 15px, `--kf-ink`), **Brand Attribution Tag (see §6.1)**, price (Manrope 600, 14px) — struck-through original price in `--kf-muted` next to discounted price in `--kf-ink` if on sale (not gold — see §10)
 
 ### Tags & Badges
 - Discount badge ("20% OFF"): small rectangular tag, 0 radius, `--kf-gold` fill, `--kf-ink` text (not cream — contrast)
@@ -142,7 +153,7 @@ Padding: 14px 32px. Radius: 0–2px. Transition: 220ms ease.
 ## 7. Imagery & Photography Direction
 
 - Warm, soft-contrast color grading across all photography — avoid cool/blue-toned shoots, they'll fight the ivory-gold palette
-- Product grid: consistent 4:5 portrait crop, clean/plain backdrop, same lighting setup across the catalog so the grid feels curated, not assembled from mismatched shoots
+- Product grid: consistent 4:5 portrait crop, clean/plain backdrop, same lighting setup across the catalog so the grid feels curated, not assembled from mismatched shoots — **this matters more now, not less:** with products sourced from multiple brands, consistent photography treatment is what keeps the grid feeling like one storefront instead of a patchwork
 - Hero & Lookbook: motion and candid styling over static studio poses — fabric movement is the whole point of showing a kurti in a video rather than a photo
 - Placeholder/loading state: `--kf-sand` block, no gray skeleton screens — keep even the loading state on-palette
 
@@ -177,6 +188,7 @@ Ran the actual contrast numbers on this palette, since it matters for real usage
 - Gold-filled buttons should use **`--kf-ink` text, not cream** — ink-on-gold lands around 5.2:1, which passes AA comfortably. I've reflected this in the button spec above rather than the cream-text version implied by the original notes.
 - Gold as **standalone body/label text directly on the cream background** (e.g. an eyebrow label) is technically under the accessible threshold. Two ways to handle it, your call: (a) keep gold labels but treat them as decorative/branding rather than essential-to-read text — always paired with a dark heading right below so the information isn't lost if the gold is hard to read, or (b) use gold only for non-text elements (lines, borders, button fills with dark text) and set eyebrow labels in `--kf-muted` or `--kf-ink` instead. I'd lean toward (a) since it preserves the palette exactly as specified — the eyebrow label is always a secondary cue sitting right above a fully legible heading, never the only place the information lives.
 - Gold text **on the dark `#2B2B2B` sections works fine** (~5.2:1, passes AA) — so gold links/accents in the footer are safe as-is.
+- The Brand Attribution Tag (§6.1) is set in `--kf-muted`, not gold, specifically to stay clear of this issue — muted-on-cream comfortably passes AA for secondary text.
 
 ---
 
@@ -187,9 +199,11 @@ Ran the actual contrast numbers on this palette, since it matters for real usage
 - Use the Kasavu Line only in its defined spots — headings, banner corners, footer divider
 - Keep corners sharp (0–2px) everywhere
 - Use `--kf-ink` text on gold fills, always
+- Show the Brand Attribution Tag consistently on every product card, in `--kf-muted`, never gold or badge-styled
 
 **Don't**
 - Fill a section or a large block with gold
 - Use gold as the only color carrying critical text (prices, labels people must read)
 - Add a second signature motif — one is the point
 - Round corners to "soften" the design — that's not the direction
+- Style brand attribution as a promotional badge — it's a byline, not a call to action

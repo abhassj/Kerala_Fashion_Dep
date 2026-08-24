@@ -1,15 +1,29 @@
-import PagePlaceholder from '@/components/PagePlaceholder'
+import Hero from '@/components/home/Hero'
+import BrandStatement from '@/components/home/BrandStatement'
+import CategoryTiles from '@/components/home/CategoryTiles'
+import FeaturedBanner from '@/components/home/FeaturedBanner'
+import NewArrivals from '@/components/home/NewArrivals'
+import LookbookStrip from '@/components/home/LookbookStrip'
+import FindYourFitTeaser from '@/components/home/FindYourFitTeaser'
+import CraftStory from '@/components/home/CraftStory'
 
 /**
- * PHASE 1 builds this page out: hero video, brand statement strip, category
- * tiles, featured collection banner, new arrivals carousel, lookbook strip,
- * Find Your Fit teaser, brand story teaser, footer (PRD §7.1).
+ * Home — section order fixed by PRD §7.1. The footer is section 9 and lives in
+ * RootLayout, since every page carries it.
  */
 export default function Home() {
   return (
-    <PagePlaceholder
-      title="Home"
-      note="Phase 0 scaffold. The homepage sections are built in Phase 1."
-    />
+    <>
+      <Hero />
+      <BrandStatement />
+      <CategoryTiles />
+      <div className="py-section lg:py-section-lg">
+        <FeaturedBanner />
+      </div>
+      <NewArrivals />
+      <LookbookStrip />
+      <FindYourFitTeaser />
+      <CraftStory />
+    </>
   )
 }

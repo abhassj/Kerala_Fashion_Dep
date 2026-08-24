@@ -13,6 +13,11 @@ export const PATHS = {
   collectionsCategory: '/collections/:category',
 
   findYourFit: '/find-your-fit',
+
+  // No search page is specified in the PRD site structure. The navbar exposes a
+  // Search control (Prada-reference styling), so the route exists and lands on
+  // Coming Soon until search is actually scoped.
+  search: '/search',
   about: '/about',
 
   product: '/product/:productId',

@@ -1,69 +1,127 @@
-import { Link, NavLink } from 'react-router-dom'
-import logoInk from '@/assets/logo-ink.png'
-import { PATHS } from '@/routes/paths'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 
-const NAV_LINKS = [
-  { label: 'Collections', to: PATHS.collections },
-  { label: 'Find Your Fit', to: PATHS.findYourFit },
-  { label: 'About Us', to: PATHS.about },
-]
+import Icon from '@/components/ui/Icon'
+import SideMenu from '@/components/layout/SideMenu'
+import { UTILITY_LINKS } from '@/components/layout/navLinks'
+import { useScrolledPast } from '@/hooks/useScrolledPast'
+import { PATHS } from '@/routes/paths'
+import logoInk from '@/assets/logo-wordmark-ink.png'
+import logoCream from '@/assets/logo-wordmark-cream.png'
 
 /**
- * Placeholder Navbar — Phase 0.
+ * Global navbar — Prada-style redesign.
  *
- * Renders the brand logo and the primary nav in the design doc's *solid* state
- * only (§6: --kf-bg background, ink text, hairline sand bottom border).
- *
- * PHASE 1 — not built here, on purpose:
- *   - transparent-over-hero state (swap to `@/assets/logo-cream.png`, which
- *     exists for exactly this, plus cream nav text and no background)
- *   - solid-on-scroll transition at ~50–100px, 300–350ms ease
- *   - solid-on-hover trigger for mega-menu legibility
- *   - responsive mobile menu
- *   - gold underline hover on nav links (1px, animates in from left, 250ms)
- *
- * The logo is a two-line stacked lockup, so it needs more height than a
- * single-line wordmark before "TRADITION IN STYLE" becomes legible — worth
- * settling the navbar height (or asking for a horizontal lockup) in Phase 1.
+ * Left: Menu and Search toggles.
+ * Center: Absolutely positioned wordmark.
+ * Right: Utility icons.
  */
-export default function Navbar() {
-  return (
-    <header className="border-sand bg-bg sticky top-0 z-50 border-b">
-      <nav
-        aria-label="Primary"
-        className="max-w-grid px-gutter lg:px-gutter-lg mx-auto flex items-center justify-between gap-8 py-4"
-      >
-        <Link to={PATHS.home} className="shrink-0" aria-label="Kerala Fashion — home">
-          <img
-            src={logoInk}
-            alt="Kerala Fashion"
-            className="h-12 w-auto sm:h-14"
-            width="900"
-            height="430"
-          />
-        </Link>
+export default function Navbar({ overHero = false }) {
+  const scrolled = useScrolledPast(80)
+  const [interacting, setInteracting] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
 
-        <ul className="flex items-center gap-6 lg:gap-8">
-          {NAV_LINKS.map(({ label, to }) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                className={({ isActive }) =>
-                  [
-                    // Gold marks the link as an underline, never as the text colour
-                    // itself — gold-on-cream is only ~2.5:1 (design doc §10).
-                    'text-button text-ink decoration-gold uppercase underline-offset-8',
-                    'transition-colors duration-200 hover:underline',
-                    isActive ? 'underline' : '',
-                  ].join(' ')
-                }
-              >
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </header>
+  const solid = !overHero || scrolled || interacting || menuOpen
+
+  // Focus events bubble in React, so one handler on the header covers every
+  // control inside it. Ignore focus moving between children of the bar.
+  const handleBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setInteracting(false)
+  }
+
+  const closeMenu = () => {
+    setMenuOpen(false)
+    menuButtonRef.current?.focus()
+  }
+
+  return (
+    <>
+      <header
+        onMouseEnter={() => setInteracting(true)}
+        onMouseLeave={() => setInteracting(false)}
+        onFocus={() => setInteracting(true)}
+        onBlur={handleBlur}
+        className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,color,border-color] duration-[320ms] ease-out ${
+          solid
+            ? 'bg-bg text-ink border-sand'
+            : 'text-cream-on-dark border-transparent bg-transparent'
+        }`}
+      >
+        <nav
+          aria-label="Primary"
+          className="px-gutter lg:px-gutter-lg relative mx-auto flex h-16 w-full max-w-none items-center justify-between lg:h-20"
+        >
+          {/* Left: Menu & Search */}
+          <div className="flex flex-1 items-center gap-6 lg:gap-8">
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-controls="side-menu"
+              className="group focus-visible:outline-gold flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              <Icon name="menu" className="h-5 w-5 sm:h-6 sm:w-6" />
+              <span className="text-button hidden uppercase sm:block">Menu</span>
+            </button>
+
+            <Link
+              to={PATHS.search}
+              className="group focus-visible:outline-gold flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              <Icon name="search" className="h-5 w-5 sm:h-6 sm:w-6" />
+              <span className="text-button hidden uppercase sm:block">Search</span>
+            </Link>
+          </div>
+
+          {/* Center: wordmark (absolutely centered) */}
+          <Link
+            to={PATHS.home}
+            aria-label="Kerala Fashion — home"
+            className="focus-visible:outline-gold absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            <span className="relative block h-7 w-[112px] sm:h-8 sm:w-[128px]">
+              <img
+                src={logoInk}
+                alt="Kerala Fashion"
+                width="900"
+                height="380"
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-[320ms] ease-out ${
+                  solid ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+              <img
+                src={logoCream}
+                alt=""
+                aria-hidden="true"
+                width="900"
+                height="380"
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-[320ms] ease-out ${
+                  solid ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+            </span>
+          </Link>
+
+          {/* Right: utility icons */}
+          <ul className="flex flex-1 items-center justify-end gap-4 sm:gap-6">
+            {UTILITY_LINKS.map(({ label, to, icon }) => (
+              <li key={to} className={icon === 'user' ? 'hidden sm:block' : undefined}>
+                <Link
+                  to={to}
+                  className="focus-visible:outline-gold block transition-opacity duration-200 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  <Icon name={icon} className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <span className="sr-only">{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+
+      <SideMenu open={menuOpen} onClose={closeMenu} />
+    </>
   )
 }

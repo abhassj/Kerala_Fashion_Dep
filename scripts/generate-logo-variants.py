@@ -170,6 +170,40 @@ def main() -> int:
         flat.putalpha(alpha_small)
         save(flat, name)
 
+    # ---- Wordmark-only crop -------------------------------------------------
+    # The navbar renders the logo ~48px tall, where the "TRADITION IN STYLE"
+    # tagline is far too small to read and just muddies the mark. Split the
+    # lockup into its text bands by finding the empty rows between them, then
+    # keep everything above the last band.
+    row_weight = alpha.sum(axis=1)
+    filled = row_weight > row_weight.max() * 0.01
+    bands, start = [], None
+    for y, on in enumerate(filled):
+        if on and start is None:
+            start = y
+        elif not on and start is not None:
+            bands.append((start, y))
+            start = None
+    if start is not None:
+        bands.append((start, len(filled)))
+    print(f"text bands (y ranges): {bands}")
+    if len(bands) < 2:
+        raise SystemExit("Could not separate wordmark from tagline.")
+
+    cut = bands[-1][0] - TRIM_PADDING
+    wm_alpha = alpha[:cut]
+    xs = np.where(wm_alpha.max(axis=0) > 0.15)[0]
+    wm_alpha = wm_alpha[:, max(0, xs.min() - TRIM_PADDING) : xs.max() + 1 + TRIM_PADDING]
+    print(f"wordmark {wm_alpha.shape[1]}x{wm_alpha.shape[0]} (tagline dropped)")
+
+    wm_img = Image.fromarray((wm_alpha * 255.0).round().astype(np.uint8), "L")
+    wm_h = round(wm_img.height * OUTPUT_WIDTH / wm_img.width)
+    wm_small = wm_img.resize((OUTPUT_WIDTH, wm_h), Image.LANCZOS)
+    for name, tint in (("logo-wordmark-ink.png", INK), ("logo-wordmark-cream.png", CREAM)):
+        flat = Image.new("RGBA", wm_small.size, (*tint, 0))
+        flat.putalpha(wm_small)
+        save(flat, name)
+
     return 0
 
 
