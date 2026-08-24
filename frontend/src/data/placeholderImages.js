@@ -2,9 +2,15 @@
  * TEMPORARY placeholder imagery.
  *
  * Every image URL in the app lives here and nowhere else. These are
- * free-licence Unsplash photographs served from the Unsplash CDN, chosen for
- * warm, soft-contrast grading so they sit with the ivory-and-gold palette
+ * free-licence photographs served from their own CDNs, chosen for warm,
+ * soft-contrast grading so they sit with the ivory-and-gold palette
  * (design doc §7). They are stand-ins only.
+ *
+ * Two sources: Pexels for anything showing a garment we claim to sell (product
+ * cards, lookbook), because it actually has Indian ethnic wear; Unsplash for
+ * the remaining scene-setting editorial. Both are free to use commercially
+ * without attribution, though crediting the photographer is good manners if any
+ * of this survives to production — which it should not.
  *
  * PHASE 3: replace with Cloudinary-hosted photography of the real catalogue.
  * When that happens this file becomes a map of Cloudinary public IDs and
@@ -27,8 +33,24 @@ function photo(id, { w, h, q = 75 } = {}) {
   return `${UNSPLASH}${id}?${params}`
 }
 
+/**
+ * Pexels CDN. Same idea as `photo`, different host and query contract.
+ * `cs=tinysrgb` is Pexels' colour-managed pipeline; without it the CDN can hand
+ * back a wider gamut than the rest of the page and the warm tones drift.
+ */
+function pexels(id, { w, h } = {}) {
+  const params = new URLSearchParams({
+    auto: 'compress',
+    cs: 'tinysrgb',
+    fit: 'crop',
+    w: String(w),
+  })
+  if (h) params.set('h', String(h))
+  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?${params}`
+}
+
 /** Product cards are always 4:5 — request that ratio rather than cropping in CSS. */
-const product = (id) => photo(id, { w: 800, h: 1000 })
+const product = (id) => pexels(id, { w: 800, h: 1000 })
 
 /** Wide editorial crops for full-bleed banners. */
 const banner = (id) => photo(id, { w: 2000, h: 1125 })
@@ -37,18 +59,21 @@ const banner = (id) => photo(id, { w: 2000, h: 1125 })
 const editorial = (id, ratio = 1.25) => photo(id, { w: 1000, h: Math.round(1000 * ratio) })
 
 export const productImages = {
-  blushTrousers: product('1594633312681-425c7b97ccd1'),
-  maroonDress: product('1585487000160-6ebcfceb0d03'),
-  creamSkirt: product('1592301933927-35b597393c0a'),
-  whiteDress: product('1515372039744-b8f02a3ae446'),
-  paleAnarkali: product('1583391733956-3750e0ff4e8b'),
-  goldenDress: product('1617019114583-affb34d1b3cd'),
-  silkSaree: product('1610030469983-98e550d6193c'),
-  roseWall: product('1503342217505-b0a15ec3261c'),
-  floralDetail: product('1496747611176-843222e1e57c'),
-  whiteShirt: product('1583846783214-7229a91b20ed'),
-  knitTexture: product('1509319117193-57bab727e09d'),
-  autumnCoat: product('1483985988355-763728e1935b'),
+  // Every one of these is an actual kurti, kurta set or anarkali. The previous
+  // set was generic Western fashion, which read as a different shop entirely
+  // once it sat under names like "Kasavu Border Straight Kurti".
+  ivoryChikankari: product('28512776'), // white chikankari kurti, warm ochre wall
+  sandKurtaSet: product('20407233'), // cream kurta set with dupatta, soft backdrop
+  roseFloralSet: product('20690519'), // floral three piece with dupatta
+  maroonOccasion: product('20777176'), // deep red embroidered kurta + dupatta
+  oliveKurta: product('27776004'), // olive kurta with a rust dupatta
+  indigoDrape: product('34673508'), // deep indigo anarkali, flowing drape
+  mustardAjrakh: product('28213774'), // Ajrakh block-printed kurta
+  ivoryPleatedSet: product('36634909'), // white chikankari two piece, indoors
+  mochaLayering: product('34933671'), // mocha kurta with dupatta
+  roseChikankari: product('15996675'), // rose printed kurti, full length, garden
+  goldAnarkali: product('5922737'), // peach-gold anarkali, full length
+  indigoEveryday: product('13178920'), // blue everyday kurti, garden
 }
 
 export const heroImages = {
@@ -82,7 +107,9 @@ export const editorialImages = {
 }
 
 export const lookbookImages = [
-  editorial('1503342217505-b0a15ec3261c', 1.3),
-  editorial('1515372039744-b8f02a3ae446', 1.3),
-  editorial('1496747611176-843222e1e57c', 1.3),
+  // Editorial crops, and kurtis for the same reason as above — these sit on the
+  // Home page directly under copy about Kerala weavers.
+  pexels('35521738', { w: 1000, h: 1250 }), // rust chikankari in a doorway
+  pexels('28512787', { w: 1000, h: 1250 }), // pistachio chikankari, colonnade
+  pexels('34091706', { w: 1000, h: 1250 }), // yellow anarkali mid-turn
 ]

@@ -16,21 +16,21 @@ import { PATHS } from '@/routes/paths'
 const LOOKS = [
   {
     title: 'Morning light, Fort Kochi',
-    caption: 'Handloom cotton, worn easy',
+    caption: 'Chikankari, worn easy',
     to: `${PATHS.collections}?category=daily-wears`,
-    alt: 'Model in a soft rose kurti against a sunlit wall',
+    alt: 'Model in a rust chikankari kurti standing in a sunlit doorway',
   },
   {
-    title: 'The ivory edit',
-    caption: 'Kasavu borders, three ways',
+    title: 'Quiet embroidery',
+    caption: 'Fine threadwork, soft colour',
     to: `${PATHS.collections}?category=premium-wears`,
-    alt: 'Model in an ivory pleated two piece set on a stone stairway',
+    alt: 'Model in a pale pistachio chikankari kurta beside a colonnade',
   },
   {
     title: 'Festive, not formal',
-    caption: 'Block prints and quiet gold',
+    caption: 'Anarkali, mid-turn',
     to: `${PATHS.collections}?category=luxury-wears`,
-    alt: 'Detail of a block printed kurti with fine gold thread work',
+    alt: 'Model in a yellow anarkali caught mid-turn, the skirt flaring out',
   },
 ]
 
