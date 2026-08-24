@@ -110,13 +110,22 @@ export default function Collections() {
             <EmptyState onClearAll={filters.clearAll} />
           </div>
         ) : (
-          <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-            {results.map((product, index) => (
-              <Reveal as="li" key={product.id} index={index}>
-                <ProductCard product={product} index={index} />
-              </Reveal>
-            ))}
-          </ul>
+          <>
+            {/*
+              Each ProductCard titles itself with an h3. Without a heading for
+              the grid as a whole the document jumps h1 -> h3, which is a real
+              structural gap for anyone navigating by headings. The grid is
+              visually self-evident, so the label is screen-reader only.
+            */}
+            <h2 className="sr-only">Products</h2>
+            <ul className="mt-14 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+              {results.map((product, index) => (
+                <Reveal as="li" key={product.id} index={index}>
+                  <ProductCard product={product} index={index} />
+                </Reveal>
+              ))}
+            </ul>
+          </>
         )}
       </div>
     </div>

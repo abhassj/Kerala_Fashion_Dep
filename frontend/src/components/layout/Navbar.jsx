@@ -63,7 +63,7 @@ export default function Navbar({ overHero = false }) {
               className="group focus-visible:outline-gold flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <Icon name="menu" className="h-5 w-5 sm:h-6 sm:w-6" />
-              <span className="text-button hidden uppercase sm:block">Menu</span>
+              <span className="text-button sr-only uppercase sm:not-sr-only">Menu</span>
             </button>
 
             <Link
@@ -71,7 +71,7 @@ export default function Navbar({ overHero = false }) {
               className="group focus-visible:outline-gold flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <Icon name="search" className="h-5 w-5 sm:h-6 sm:w-6" />
-              <span className="text-button hidden uppercase sm:block">Search</span>
+              <span className="text-button sr-only uppercase sm:not-sr-only">Search</span>
             </Link>
           </div>
 
