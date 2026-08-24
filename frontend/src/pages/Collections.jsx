@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 import KasavuLine from '@/components/ui/KasavuLine'
 import Icon from '@/components/ui/Icon'
@@ -29,6 +30,8 @@ export default function Collections() {
   const categoryLabel = category ? labelFor(CATEGORIES, category) : null
   const heading = categoryLabel ?? 'Collections'
   const description = CATEGORY_DESCRIPTIONS[category] ?? CATEGORY_DESCRIPTIONS['']
+
+  useDocumentTitle(heading)
 
   const closeDrawer = () => {
     setDrawerOpen(false)

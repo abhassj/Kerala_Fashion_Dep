@@ -5,6 +5,7 @@ import { UnderlineLink } from '@/components/ui/Button'
 import { BRANDS } from '@/data/taxonomy'
 import { editorialImages } from '@/data/placeholderImages'
 import { PATHS } from '@/routes/paths'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 /**
  * About Us (PRD §7.4).
@@ -31,6 +32,8 @@ const SELECTION_CRITERIA = [
 ]
 
 export default function AboutUs() {
+  useDocumentTitle('About Us')
+
   return (
     <>
       {/*
@@ -40,13 +43,18 @@ export default function AboutUs() {
         is the subject the copy is describing, so holding it in place while the
         text moves reads as intent rather than as a trick. `lg` and up only:
         below that a pinned column has nothing to scroll against.
+
+        Layout (Phase 1.6): asymmetric bleed — the image column extends to the
+        right viewport edge while the text column stays aligned with the standard
+        1440px container. Mirrors the Home craft teaser's pattern. Stays on
+        --kf-bg rather than ivory so the alternate background isn't spent twice.
       */}
       <section
         aria-labelledby="about-heading"
-        className="px-gutter lg:px-gutter-lg py-section lg:py-section-lg"
+        className="py-section lg:py-section-lg overflow-x-clip"
       >
-        <div className="max-w-grid mx-auto grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-24">
-          <div className="order-2 lg:order-1 lg:py-16">
+        <div className="grid gap-12 px-gutter lg:grid-cols-[45fr_55fr] lg:gap-0 lg:px-0">
+          <div className="order-2 lg:order-1 lg:container-align-left lg:pr-16 lg:py-16 flex flex-col justify-center">
             <p className="text-eyebrow text-gold uppercase">Our story</p>
             <h1 id="about-heading" className="text-h1 font-display text-ink mt-4">
               Tradition, curated
@@ -68,13 +76,13 @@ export default function AboutUs() {
             </div>
           </div>
 
-          <div className="order-1 lg:sticky lg:top-28 lg:order-2">
-            <div className="bg-sand aspect-4/5 overflow-hidden">
+          <div className="order-1 lg:order-2 h-full relative">
+            <div className="bg-sand aspect-[4/3] overflow-hidden lg:sticky lg:top-20">
               <img
                 src={editorialImages.craftStory}
-                alt="A weaver at a traditional handloom, thread running across the frame"
-                width="1000"
-                height="1250"
+                alt="A traditional wooden handloom in warm sunlight, thread running across the frame"
+                width="1200"
+                height="900"
                 className="h-full w-full object-cover"
                 decoding="async"
               />

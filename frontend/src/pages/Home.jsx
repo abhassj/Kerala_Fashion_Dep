@@ -6,6 +6,7 @@ import NewArrivals from '@/components/home/NewArrivals'
 import LookbookStrip from '@/components/home/LookbookStrip'
 import FindYourFitTeaser from '@/components/home/FindYourFitTeaser'
 import CraftStory from '@/components/home/CraftStory'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 /**
  * Home — section order fixed by PRD §7.1. The footer is section 9 and lives in
@@ -27,6 +28,8 @@ import CraftStory from '@/components/home/CraftStory'
  * scroll.
  */
 export default function Home() {
+  useDocumentTitle(null)
+
   return (
     <>
       <div className="lg:sticky lg:top-0 lg:h-svh lg:overflow-hidden">

@@ -100,9 +100,24 @@ export const categoryImages = {
 
 export const editorialImages = {
   featuredBanner: banner('1617019114583-affb34d1b3cd'),
-  findYourFit: banner('1512436991641-6745cdb1723f'),
-  craftStory: editorial('1524292332709-b33366a7f165', 1.1),
-  aboutHero: banner('1524292332709-b33366a7f165'),
+
+  /**
+   * Find Your Fit — woman choosing clothes from a rack, warm neutral tones,
+   * calm cream-curtain background that survives a dark scrim with text over it.
+   * Source: user-provided asset (placed in public/).
+   */
+  findYourFit: '/find-your-fit.webp',
+
+  /**
+   * Craft story / About Us intro — traditional wooden handloom in warm sunlight
+   * with patterned textiles being woven. Replaces the power-loom stock photo
+   * that contradicted the artisan-curation narrative. Same image shared between
+   * the Home teaser and the About Us intro (the story is the same story).
+   * Source: user-provided asset (placed in public/).
+   */
+  craftStory: '/our-story.jpg',
+  aboutHero: '/our-story.jpg',
+
   aboutTexture: editorial('1509319117193-57bab727e09d', 1.1),
 }
 
